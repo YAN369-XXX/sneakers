@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbour Sole | 香港球鞋店</title>
+  <style>
+    :root {
+      --ink: #05070d;
+      --panel: #0b1220;
+      --panel-2: #101a2d;
+      --blue: #1268ff;
+      --blue-2: #00b7ff;
+      --cyan: #43e4ff;
+      --white: #f6fbff;
+      --muted: #9fb3c9;
+      --line: rgba(120, 184, 255, .24);
+      --warm: #f5b64c;
+      --good: #39d98a;
+      --shadow: 0 24px 80px rgba(0, 42, 122, .35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 75% 8%, rgba(18, 104, 255, .28), transparent 28rem),
+        linear-gradient(180deg, #03050a 0%, #07111f 48%, #05070d 100%);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 7, 13, .82);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(67, 228, 255, .45);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      background: linear-gradient(145deg, rgba(18, 104, 255, .3), rgba(0, 183, 255, .08));
+      box-shadow: 0 0 26px rgba(0, 183, 255, .3);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid rgba(67, 228, 255, .44);
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 12px 32px rgba(18, 104, 255, .34);
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, .06);
+      color: var(--white);
+      box-shadow: none;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(67, 228, 255, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(67, 228, 255, .07) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 64px 0 54px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+      align-items: center;
+      gap: 48px;
+      position: relative;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin-bottom: 18px;
+      padding: 7px 10px;
+      border: 1px solid rgba(67, 228, 255, .35);
+      border-radius: 6px;
+      color: var(--cyan);
+      background: rgba(0, 183, 255, .08);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(44px, 8vw, 92px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 610px;
+      margin: 22px 0 0;
+      color: #c8d8ea;
+      font-size: clamp(16px, 2.2vw, 20px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 600px;
+      margin-top: 44px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero-art {
+      min-height: 470px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .shoe-stage {
+      width: min(100%, 520px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(67, 228, 255, .24);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 50% 56%, rgba(0, 183, 255, .2), transparent 36%),
+        linear-gradient(145deg, rgba(7, 17, 31, .9), rgba(16, 26, 45, .56));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .shoe-stage::before,
+    .shoe-stage::after {
+      content: "";
+      position: absolute;
+      width: 74%;
+      height: 1px;
+      background: rgba(67, 228, 255, .26);
+      transform: rotate(-18deg);
+    }
+
+    .shoe-stage::before {
+      top: 22%;
+      left: -10%;
+    }
+
+    .shoe-stage::after {
+      right: -14%;
+      bottom: 22%;
+    }
+
+    .sneaker-svg {
+      width: 112%;
+      transform: rotate(-10deg) translateY(8px);
+      filter: drop-shadow(0 36px 34px rgba(0, 0, 0, .5));
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      min-width: 126px;
+      padding: 14px;
+      border: 1px solid rgba(245, 182, 76, .45);
+      border-radius: 8px;
+      background: rgba(5, 7, 13, .78);
+      backdrop-filter: blur(12px);
+      color: #ffe1a3;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .badge small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section.alt {
+      background: rgba(255, 255, 255, .025);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.05;
+    }
+
+    .section-head p {
+      max-width: 480px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      min-height: 376px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(16, 26, 45, .88), rgba(8, 14, 24, .88));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-visual {
+      height: 184px;
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 50% 52%, rgba(67, 228, 255, .2), transparent 46%),
+        #07111f;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(67, 228, 255, .16);
+    }
+
+    .product-visual svg {
+      width: 116%;
+      transform: rotate(-9deg);
+    }
+
+    .product-meta {
+      margin-top: 14px;
+    }
+
+    .product-meta h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .product-meta p {
+      min-height: 42px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .price {
+      color: var(--cyan);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .tag {
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: rgba(57, 217, 138, .12);
+      color: #8af5bf;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature {
+      padding: 28px;
+      border-top: 2px solid var(--blue);
+      background: rgba(16, 26, 45, .48);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(18, 104, 255, .18);
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .feature h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .location {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(330px, 460px);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .map-panel {
+      min-height: 420px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(67, 228, 255, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(67, 228, 255, .08) 1px, transparent 1px),
+        #07111f;
+      background-size: 42px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-panel svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pin {
+      position: absolute;
+      left: 58%;
+      top: 45%;
+      width: 22px;
+      height: 22px;
+      border: 5px solid var(--cyan);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: var(--blue);
+      box-shadow: 0 0 0 8px rgba(67, 228, 255, .12), 0 0 34px rgba(67, 228, 255, .72);
+    }
+
+    .address-panel {
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(11, 18, 32, .82);
+    }
+
+    .address-panel h2 {
+      margin: 0 0 18px;
+      font-size: 34px;
+      line-height: 1.08;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .info-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 12px;
+      align-items: start;
+      color: #dbe9f8;
+    }
+
+    .info-item span:first-child {
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .newsletter {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      border: 1px solid rgba(67, 228, 255, .35);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(18, 104, 255, .26), rgba(0, 183, 255, .08));
+    }
+
+    .newsletter h2 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .newsletter p {
+      margin: 6px 0 0;
+      color: #c8d8ea;
+    }
+
+    .site-footer {
+      padding: 28px 0;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: #03050a;
+    }
+
+    .footer-row {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-inner,
+      .location {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-art {
+        min-height: 360px;
+      }
+
+      .shoe-stage {
+        width: min(100%, 420px);
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        min-height: 64px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner {
+        padding-top: 42px;
+        gap: 28px;
+      }
+
+      .hero-stats,
+      .product-grid,
+      .newsletter {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 12px;
+      }
+
+      .product-card {
+        min-height: 340px;
+      }
+
+      .map-panel {
+        min-height: 330px;
+      }
+
+      .address-panel,
+      .newsletter {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主導覽">
+      <a class="brand" href="#top" aria-label="Harbour Sole 首頁">
+        <span class="brand-mark">HS</span>
+        <span>Harbour Sole</span>
+      </a>
+      <div class="nav-links">
+        <a href="#drops">新品</a>
+        <a href="#service">服務</a>
+        <a href="#location">香港門店</a>
+      </div>
+      <a class="button" href="#drops">逛新品</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">香港 · Mong Kok Sneaker District</div>
+          <h1>Harbour Sole 球鞋選物店</h1>
+          <p class="hero-copy">黑藍霓虹氛圍的香港球鞋空間，主打限量跑鞋、街頭復古款與日常穿搭鞋。線上看款，到店試穿，從旺角出發走進你的下一雙。</p>
+          <div class="hero-actions">
+            <a class="button" href="#drops">查看本月到貨</a>
+            <a class="button secondary" href="#location">門店位置</a>
+          </div>
+          <div class="hero-stats" aria-label="店鋪亮點">
+            <div class="stat">
+              <strong>120+</strong>
+              <span>現貨尺碼</span>
+            </div>
+            <div class="stat">
+              <strong>24h</strong>
+              <span>預留試穿</span>
+            </div>
+            <div class="stat">
+              <strong>HK</strong>
+              <span>旺角大致定位</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="藍黑球鞋主視覺">
+          <div class="shoe-stage">
+            <svg class="sneaker-svg" viewBox="0 0 900 560" role="img" aria-label="藍黑配色球鞋插畫">
+              <defs>
+                <linearGradient id="sole" x1="0" x2="1">
+                  <stop offset="0" stop-color="#eaf6ff"/>
+                  <stop offset=".42" stop-color="#a8c5e7"/>
+                  <stop offset="1" stop-color="#f8fbff"/>
+                </linearGradient>
+                <linearGradient id="upper" x1="0" x2="1">
+                  <stop offset="0" stop-color="#07111f"/>
+                  <stop offset=".5" stop-color="#1268ff"/>
+                  <stop offset="1" stop-color="#00b7ff"/>
+                </linearGradient>
+                <linearGradient id="mesh" x1="0" x2="1">
+                  <stop offset="0" stop-color="#15223a"/>
+                  <stop offset="1" stop-color="#0a1020"/>
+                </linearGradient>
+              </defs>
+              <path d="M92 350 C205 372 342 369 476 345 C590 324 642 296 704 263 C753 237 820 266 850 323 C872 366 841 403 766 418 C611 449 401 461 172 427 C98 416 60 389 71 365 C75 356 81 351 92 350 Z" fill="url(#sole)"/>
+              <path d="M132 342 C218 321 279 266 343 198 C392 146 442 118 505 120 C605 123 650 197 713 252 C748 282 797 286 831 330 C758 350 645 361 522 363 C347 366 213 359 132 342 Z" fill="url(#upper)"/>
+              <path d="M330 211 C383 157 438 137 500 143 C571 150 609 193 649 242 C562 244 460 249 344 279 C326 257 319 236 330 211 Z" fill="url(#mesh)"/>
+              <path d="M152 345 C240 322 316 289 384 246" stroke="#43e4ff" stroke-width="18" stroke-linecap="round" opacity=".9"/>
+              <path d="M400 246 L602 238" stroke="#f6fbff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+              <path d="M377 279 L536 267" stroke="#001a47" stroke-width="16" stroke-linecap="round" opacity=".55"/>
+              <path d="M424 198 L560 210" stroke="#43e4ff" stroke-width="10" stroke-linecap="round"/>
+              <g stroke="#f6fbff" stroke-width="9" stroke-linecap="round" opacity=".92">
+                <path d="M413 229 C453 247 493 251 531 239"/>
+                <path d="M435 205 C474 223 517 225 552 213"/>
+                <path d="M459 184 C494 199 532 202 563 192"/>
+              </g>
+              <path d="M88 370 C253 407 572 404 847 350" stroke="#07111f" stroke-width="20" stroke-linecap="round" opacity=".85"/>
+              <path d="M114 391 C274 426 580 424 812 384" stroke="#1268ff" stroke-width="10" stroke-linecap="round"/>
+              <g fill="#07111f" opacity=".7">
+                <rect x="232" y="416" width="52" height="18" rx="6"/>
+                <rect x="338" y="427" width="58" height="18" rx="6"/>
+                <rect x="456" y="428" width="58" height="18" rx="6"/>
+                <rect x="582" y="421" width="58" height="18" rx="6"/>
+              </g>
+            </svg>
+            <div class="badge"><small>本週焦點</small>Midnight Runner 02</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="drops">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>本月到貨</h2>
+          <p>以黑、藍、銀灰為主的現貨選款，適合通勤、夜跑和街頭穿搭。價格以港幣標示。</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-visual">
+              <svg viewBox="0 0 720 360" aria-hidden="true">
+                <path d="M76 222 C181 239 288 230 394 205 C487 182 527 154 582 135 C635 117 672 157 692 207 C616 231 420 251 142 249 C91 248 59 237 76 222 Z" fill="#eaf6ff"/>
+                <path d="M105 216 C189 190 237 149 290 106 C339 67 393 62 447 77 C507 94 531 128 581 159 C612 178 656 184 688 211 C591 226 411 232 246 226 C185 224 137 221 105 216 Z" fill="#1268ff"/>
+                <path d="M283 112 C329 82 390 78 438 93 C483 107 508 130 536 155 C455 153 374 164 282 190 C267 160 267 133 283 112 Z" fill="#07111f"/>
+                <path d="M174 205 C247 183 303 154 356 118" stroke="#43e4ff" stroke-width="14" stroke-linecap="round"/>
+                <path d="M335 146 L478 139" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="product-meta">
+              <h3>Midnight Runner 02</h3>
+              <p>輕量泡棉中底，夜跑反光細節，藍黑主題款。</p>
+              <div class="price-row">
+                <span class="price">HK$1,280</span>
+                <span class="tag">現貨</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-visual">
+              <svg viewBox="0 0 720 360" aria-hidden="true">
+                <path d="M68 230 C185 243 318 245 448 218 C540 199 594 177 681 202 C672 242 631 259 552 268 C381 288 201 277 91 257 C59 251 48 238 68 230 Z" fill="#f8fbff"/>
+                <path d="M114 224 C198 193 249 148 321 98 C366 67 421 67 483 94 C548 123 579 166 655 202 C535 217 341 229 114 224 Z" fill="#101a2d"/>
+                <path d="M250 183 C333 152 436 144 562 154" stroke="#00b7ff" stroke-width="18" stroke-linecap="round"/>
+                <path d="M346 106 L480 102" stroke="#f5b64c" stroke-width="12" stroke-linecap="round"/>
+                <path d="M90 247 C250 269 485 267 666 230" stroke="#1268ff" stroke-width="9" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="product-meta">
+              <h3>Harbour Court Low</h3>
+              <p>復古籃球鞋型，厚實鞋舌和耐磨橡膠外底。</p>
+              <div class="price-row">
+                <span class="price">HK$980</span>
+                <span class="tag">熱賣</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-visual">
+              <svg viewBox="0 0 720 360" aria-hidden="true">
+                <path d="M70 236 C223 259 401 254 562 231 C644 220 682 231 688 252 C637 285 455 295 204 278 C102 267 47 249 70 236 Z" fill="#dceaff"/>
+                <path d="M98 225 C200 200 253 142 324 90 C393 39 470 59 528 118 C568 159 606 189 672 229 C532 246 276 248 98 225 Z" fill="#00b7ff"/>
+                <path d="M332 94 C389 62 455 75 501 119 C433 119 355 138 282 172 C280 137 296 111 332 94 Z" fill="#07111f"/>
+                <path d="M181 214 C256 193 326 151 389 105" stroke="#07111f" stroke-width="16" stroke-linecap="round"/>
+                <g stroke="#f6fbff" stroke-width="8" stroke-linecap="round">
+                  <path d="M374 141 C409 154 447 155 481 142"/>
+                  <path d="M400 119 C433 130 464 130 493 119"/>
+                </g>
+              </svg>
+            </div>
+            <div class="product-meta">
+              <h3>Kowloon Wave</h3>
+              <p>流線鞋面與高回彈腳感，適合全天步行。</p>
+              <div class="price-row">
+                <span class="price">HK$1,460</span>
+                <span class="tag">新色</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-visual">
+              <svg viewBox="0 0 720 360" aria-hidden="true">
+                <path d="M82 229 C206 248 364 247 525 221 C605 208 657 205 690 232 C668 266 590 282 445 286 C292 290 139 276 78 254 C51 244 53 233 82 229 Z" fill="#eef8ff"/>
+                <path d="M105 220 C200 198 248 164 311 116 C367 74 431 77 491 108 C565 146 590 188 675 229 C557 238 275 240 105 220 Z" fill="#0b1220"/>
+                <path d="M188 203 C279 180 356 138 428 94" stroke="#1268ff" stroke-width="15" stroke-linecap="round"/>
+                <path d="M357 122 L514 133" stroke="#43e4ff" stroke-width="10" stroke-linecap="round"/>
+                <path d="M110 248 C250 269 501 270 670 237" stroke="#39d98a" stroke-width="8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="product-meta">
+              <h3>Neon Transit</h3>
+              <p>通勤友好鞋款，深色鞋身搭配青綠外底線條。</p>
+              <div class="price-row">
+                <span class="price">HK$1,120</span>
+                <span class="tag">推薦</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="service">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>到店體驗</h2>
+          <p>從挑款到保養，讓買鞋這件事更乾脆。</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="feature-icon">01</div>
+            <h3>尺碼預留</h3>
+            <p>熱門鞋款可先私訊預留 24 小時，到店試穿後再決定。</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">02</div>
+            <h3>穿搭配色</h3>
+            <p>黑藍、灰銀、白青等主色方案，店員可按你的日常風格搭配。</p>
+          </div>
+          <div class="feature">
+            <div class="feature-icon">03</div>
+            <h3>清潔保養</h3>
+            <p>提供鞋面清潔、防水噴霧和收納建議，新鞋落地前先做好保護。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="wrap location">
+        <div class="map-panel" aria-label="香港旺角概略地圖">
+          <svg viewBox="0 0 900 620" aria-hidden="true">
+            <path d="M74 384 C180 330 254 343 348 374 C445 406 542 403 644 356 C728 317 798 315 866 342" fill="none" stroke="#1268ff" stroke-width="34" opacity=".35"/>
+            <path d="M40 175 L850 520" stroke="#43e4ff" stroke-width="3" opacity=".35"/>
+            <path d="M122 520 L760 96" stroke="#f6fbff" stroke-width="3" opacity=".18"/>
+            <path d="M272 66 L568 590" stroke="#00b7ff" stroke-width="3" opacity=".22"/>
+            <path d="M560 28 L140 590" stroke="#f5b64c" stroke-width="3" opacity=".2"/>
+            <circle cx="525" cy="282" r="88" fill="none" stroke="#43e4ff" stroke-width="2" opacity=".38"/>
+            <circle cx="525" cy="282" r="148" fill="none" stroke="#43e4ff" stroke-width="1" opacity=".22"/>
+            <text x="60" y="76" fill="#9fb3c9" font-size="28" font-family="Arial">KOWLOON</text>
+            <text x="612" y="548" fill="#9fb3c9" font-size="24" font-family="Arial">VICTORIA HARBOUR</text>
+          </svg>
+          <span class="pin" aria-hidden="true"></span>
+        </div>
+
+        <div class="address-panel">
+          <h2>香港門店大致位置</h2>
+          <p>建議定位到旺角花園街一帶，靠近 Sneaker Street，步行即可到店看款。</p>
+          <div class="info-list">
+            <div class="info-item">
+              <span>⌖</span>
+              <div>香港九龍旺角花園街 75 號附近</div>
+            </div>
+            <div class="info-item">
+              <span>◷</span>
+              <div>週一至週日 12:00 - 22:00</div>
+            </div>
+            <div class="info-item">
+              <span>☎</span>
+              <div>WhatsApp: +852 6123 8899</div>
+            </div>
+            <div class="info-item">
+              <span>Ⓜ</span>
+              <div>港鐵旺角站 D3 出口步行約 6 分鐘</div>
+            </div>
+          </div>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&query=Fa+Yuen+Street+Mong+Kok+Hong+Kong" target="_blank" rel="noopener">打開地圖</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <div class="newsletter">
+          <div>
+            <h2>想先鎖定你的尺碼？</h2>
+            <p>到店前發送鞋款名稱與尺碼，我們會回覆可試穿時間。</p>
+          </div>
+          <a class="button" href="mailto:hello@harboursole.hk">聯絡店員</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-row">
+      <span>© 2026 Harbour Sole Hong Kong</span>
+      <span>Black / Blue sneaker retail concept page</span>
+    </div>
+  </footer>
+</body>
+</html>
